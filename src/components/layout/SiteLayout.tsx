@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet, useParams } from "react-router-dom";
-import { BookOpen, Menu, Sparkles } from "lucide-react";
+import { Menu, Sparkles } from "lucide-react";
 import { getLanguage, languageNames, supportedLanguages, copy } from "../../lib/i18n";
 
 export function SiteLayout() {
