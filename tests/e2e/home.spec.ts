@@ -32,3 +32,22 @@ test("learner can open first Playwright lesson and see the testing loop", async 
   await expect(page.getByRole("heading", { name: "Meet Playwright" })).toBeVisible();
   await expect(page.getByText("THE TESTING LOOP")).toBeVisible();
 });
+
+test("lesson includes a practical code example, assignment and quiz feedback", async ({ page }) => {
+  await page.goto("/en/automation/playwright-intro");
+  await expect(page.getByRole("heading", { name: "A tiny browser test" })).toBeVisible();
+  await expect(page.locator(".lesson-code")).toContainText("page.goto");
+  await expect(page.getByRole("heading", { name: "Your first testing task" })).toBeVisible();
+  await expect(page.getByText(/The test passes when the Example Domain heading is visible/)).toBeVisible();
+
+  await page.getByRole("button", { name: /B A browser automation framework/ }).click();
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await expect(page.getByRole("status")).toContainText("Correct!");
+});
+
+test("localized lesson includes translated practical learning content", async ({ page }) => {
+  await page.goto("/hi/automation/playwright-intro");
+  await expect(page.getByRole("heading", { name: "एक छोटा browser test" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "आपका पहला testing task" })).toBeVisible();
+  await expect(page.getByText(/जब Example Domain heading दिखाई देगी/)).toBeVisible();
+});
