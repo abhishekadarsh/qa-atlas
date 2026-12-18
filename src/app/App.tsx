@@ -12,7 +12,7 @@ export default function App() {
         <Route path="/" element={<Navigate to="/en" replace />} />
         <Route path="/:language" element={<HomePage />} />
         <Route path="/:language/learning-paths" element={<SchoolsPage />} />
-        <Route path="/:language/automation/playwright-intro" element={<LessonPage />} />
+        <Route path="/:language/:schoolSlug/:lessonSlug" element={<LessonPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
