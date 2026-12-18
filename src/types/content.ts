@@ -15,5 +15,17 @@ export interface LessonContent {
   subtitle: string;
   estimatedTime: string;
   sections: { heading: string; body: string }[];
+  codeExample: {
+    title: string;
+    language: string;
+    code: string;
+    explanation: string;
+  };
+  assignment: {
+    title: string;
+    scenario: string;
+    tasks: string[];
+    expectedOutcome: string;
+  };
   quiz: { question: string; options: string[]; answer: number; explanation: string };
 }
