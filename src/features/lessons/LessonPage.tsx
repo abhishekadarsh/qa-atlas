@@ -44,11 +44,20 @@ function LessonExperience({ language, schoolSlug, lessonSlug, lesson }: LessonEx
       <h3>Playwright + TypeScript</h3>
       <div className="sidebar-progress"><span style={{ width: completed ? "100%" : "8%" }} /></div>
       <small>{completed ? lesson.ui.progressDone : lesson.ui.progressStarted}</small>
-      <div className="lesson-nav-item active">
-        <span className="lesson-nav-number">01</span>
-        <span><b>{lesson.title}</b><small>{lesson.ui.beginner} · {lesson.estimatedTime}</small></span>
-        <CheckCircle2 size={16} />
-      </div>
+      {Object.entries(lessonRegistry).map(([slug, translations], index) => {
+        const item = translations[language];
+        const isActive = slug === lessonSlug;
+        return <Link
+          key={slug}
+          to={`/${language}/automation/${slug}`}
+          className={`lesson-nav-item ${isActive ? "active" : ""}`}
+          aria-current={isActive ? "page" : undefined}
+        >
+          <span className="lesson-nav-number">{String(index + 1).padStart(2, "0")}</span>
+          <span><b>{item.title}</b><small>{item.ui.beginner} · {item.estimatedTime}</small></span>
+          {isActive && <CheckCircle2 size={16} />}
+        </Link>;
+      })}
       <div className="lesson-coming">More lessons are being prepared.</div>
     </aside>
     <article className="lesson-content">
