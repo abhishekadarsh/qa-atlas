@@ -21,8 +21,8 @@ export function HomePage() {
         <div className="container atlas-hero-grid">
           <div className="atlas-hero-copy">
             <div className="eyebrow"><span className="eyebrow-dot" /> THE LEARNING PLATFORM FOR QUALITY ENGINEERS</div>
-            <h1>Don't just test software.<br /><span>Engineer quality.</span></h1>
-            <p className="atlas-hero-description">Build the skills to test smarter, automate confidently and bring AI into modern quality engineering.</p>
+            <h1>{text.heroTitle}</h1>
+            <p className="atlas-hero-description">{text.heroText}</p>
             <div className="atlas-hero-actions">
               <Link to={`/${language}/learning-paths`} className="button button-primary">Explore learning paths <ArrowRight size={17} /></Link>
               <Link to={`/${language}/automation/playwright-intro`} className="atlas-text-cta"><span className="atlas-play-icon"><Play size={13} fill="currentColor" /></span> Preview a lesson</Link>
@@ -52,13 +52,13 @@ export function HomePage() {
       </section>
 
       <section className="atlas-section container">
-        <div className="atlas-section-heading"><div><span className="section-kicker">LEARN WITH CLARITY</span><h2>Understand the why.<br /><span>Practice the how.</span></h2></div><p>Not another wall of documentation. Learn through visual explanations, hands-on examples and practical challenges that build real engineering skills.</p></div>
+        <div className="atlas-section-heading"><div><span className="section-kicker">LEARN WITH CLARITY</span><h2>Understand the why.<br /><span>Practice the how.</span></h2></div><p>{text.schoolsText} Learn through visual explanations, hands-on examples and practical challenges that build real engineering skills.</p></div>
         <div className="learning-mode-grid">{learningModes.map(({icon: Icon,title, text},index)=><article className="learning-mode-card" key={title}><span className="mode-index">0{index+1}</span><span className="mode-icon"><Icon size={21}/></span><h3>{title}</h3><p>{text}</p></article>)}</div>
       </section>
 
       <section className="atlas-path-section">
         <div className="container">
-          <div className="atlas-section-heading"><div><span className="section-kicker">YOUR SKILL JOURNEY</span><h2>Choose your <span>learning path.</span></h2></div><Link to={`/${language}/learning-paths`} className="atlas-inline-link">View all paths <ArrowUpRight size={16}/></Link></div>
+          <div className="atlas-section-heading"><div><span className="section-kicker">YOUR SKILL JOURNEY</span><h2>{text.schoolsTitle}</h2></div><Link to={`/${language}/learning-paths`} className="atlas-inline-link">View all paths <ArrowUpRight size={16}/></Link></div>
           <div className="atlas-path-grid">{schools.map((school,index)=><Link to={`/${language}/learning-paths`} className={`atlas-path-card path-card-${index+1}`} key={school.slug}><div className="path-card-top"><span className="path-card-symbol">{school.icon}</span><span className={school.status==="available"?"path-status path-status-live":"path-status"}>{school.status==="available"?"START LEARNING":"COMING SOON"}</span></div><h3>{school.title[language]}</h3><p>{school.description[language]}</p><div className="path-card-bottom"><span>{school.lessons} lessons planned</span><ArrowUpRight size={17}/></div></Link>)}</div>
         </div>
       </section>
