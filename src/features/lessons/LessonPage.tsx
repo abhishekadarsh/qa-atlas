@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, Code2, Lightbulb, ListChecks } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, Code2, Lightbulb, ListChecks, RotateCcw } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { lessonRegistry, lessonSchoolBySlug } from "../../content/lessons/playwright-intro";
 import { getLanguage, languageNames, supportedLanguages } from "../../lib/i18n";
@@ -36,6 +36,13 @@ function LessonExperience({ language, schoolSlug, lessonSlug, lesson }: LessonEx
   const [selected, setSelected] = useState<number | null>(null);
   const [completed, setCompleted] = useState(() => isLessonComplete(lessonSlug));
   const [showResult, setShowResult] = useState(false);
+  const [activeStep, setActiveStep] = useState(0);
+  const demoSteps = [
+    { title: "Arrange", detail: "Open the application and prepare the starting state.", code: 'await page.goto("/checkout");', output: "Browser is on the checkout page." },
+    { title: "Act", detail: "Perform the same action a real user would take.", code: 'await page.getByRole("button", { name: "Pay now" }).click();', output: "The Pay now button was clicked." },
+    { title: "Assert", detail: "Verify that the application produced the expected result.", code: 'await expect(page.getByText("Payment successful")).toBeVisible();', output: "Expected confirmation is visible. Test passed." }
+  ];
+  const currentDemoStep = demoSteps[activeStep];
 
   return <div className="container lesson-layout">
     <aside className="lesson-sidebar">
@@ -71,6 +78,23 @@ function LessonExperience({ language, schoolSlug, lessonSlug, lesson }: LessonEx
         <span className="lesson-time"><Clock3 size={15} /> {lesson.estimatedTime} {lesson.ui.readSuffix}</span>
       </div>
       <div className="learning-outcome"><Lightbulb size={19} /><p><b>{lesson.ui.learningOutcomeTitle}</b><br />{lesson.ui.learningOutcome}</p></div>
+      <section className="interactive-demo" aria-labelledby="demo-title">
+        <div className="demo-header"><div><span className="section-kicker">INTERACTIVE CONCEPT</span><h2 id="demo-title">See how a test runs</h2><p>Move through the steps. Watch the code and browser state update together.</p></div><span className="demo-live-pill"><i /> LIVE DEMO</span></div>
+        <div className="demo-stage">
+          <div className="demo-step-track">{demoSteps.map((step,index)=><button type="button" key={step.title} className={"demo-step "+(index===activeStep?"active ":"")+(index<activeStep?"visited":"")} onClick={()=>setActiveStep(index)} aria-current={index===activeStep?"step":undefined}><span>{index<activeStep?<CheckCircle2 size={14}/>:String(index+1).padStart(2,"0")}</span><b>{step.title}</b></button>)}</div>
+          <div className="demo-visual-grid">
+            <div className="demo-browser"><div className="demo-browser-bar"><span/><span/><span/><small>shop.example.com / checkout</small></div><div className="demo-browser-content">
+              <div className="demo-browser-brand">northstar <span>STORE</span></div>
+              <div className="demo-product"><div className="demo-product-art"><div/></div><div><b>Everyday backpack</b><small>Product · Qty 1</small><strong>$49.00</strong></div></div>
+              <div className="demo-checkout-row"><span>Total</span><b>$49.00</b></div><div className={"demo-pay-button "+(activeStep>=1?"pay-active":"")}>Pay now {activeStep>=1&&<CheckCircle2 size={13}/>}</div>
+              {activeStep===2&&<div className="demo-success"><CheckCircle2 size={15}/> Payment successful</div>}
+            </div></div>
+            <div className="demo-explainer"><span className="demo-step-counter">STEP 0{activeStep+1} / 03</span><h3>{currentDemoStep.title}</h3><p>{currentDemoStep.detail}</p><div className="demo-code-line"><span>TS</span><code>{currentDemoStep.code}</code></div><div className="demo-output"><CheckCircle2 size={15}/><span><b>Browser state</b>{currentDemoStep.output}</span></div>
+              <div className="demo-controls"><button type="button" className="demo-reset" onClick={()=>setActiveStep(0)}><RotateCcw size={13}/> Reset</button><button type="button" className="button button-primary demo-next" onClick={()=>setActiveStep(step=>(step+1)%demoSteps.length)}>{activeStep===2?"Replay demo":"Next step"} <ArrowRight size={14}/></button></div>
+            </div>
+          </div>
+        </div>
+      </section>
       <div className="lesson-sections">{lesson.sections.map((section, index) => <section key={section.heading}><h2><span>{String(index + 1).padStart(2, "0")}</span>{section.heading}</h2><p>{section.body}</p></section>)}</div>
       <div className="concept-diagram" aria-label="The basic flow of an end-to-end test">
         <span className="diagram-label">{lesson.ui.diagramLabel}</span>
