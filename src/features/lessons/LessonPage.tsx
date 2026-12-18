@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, Code2, Lightbulb, ListChecks, RotateCcw } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, Code2, Lightbulb, ListChecks, PauseCircle, PlayCircle, RotateCcw } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { lessonRegistry, lessonSchoolBySlug } from "../../content/lessons/playwright-intro";
 import { getLanguage, languageNames, supportedLanguages } from "../../lib/i18n";
@@ -37,12 +37,22 @@ function LessonExperience({ language, schoolSlug, lessonSlug, lesson }: LessonEx
   const [completed, setCompleted] = useState(() => isLessonComplete(lessonSlug));
   const [showResult, setShowResult] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
   const demoSteps = [
     { title: "Arrange", detail: "Open the application and prepare the starting state.", code: 'await page.goto("/checkout");', output: "Browser is on the checkout page." },
     { title: "Act", detail: "Perform the same action a real user would take.", code: 'await page.getByRole("button", { name: "Pay now" }).click();', output: "The Pay now button was clicked." },
     { title: "Assert", detail: "Verify that the application produced the expected result.", code: 'await expect(page.getByText("Payment successful")).toBeVisible();', output: "Expected confirmation is visible. Test passed." }
   ];
   const currentDemoStep = demoSteps[activeStep];
+
+  useEffect(() => {
+    if (!isPlaying) return;
+    const timer = window.setTimeout(() => {
+      if (activeStep === demoSteps.length - 1) setIsPlaying(false);
+      else setActiveStep(step => step + 1);
+    }, 1250);
+    return () => window.clearTimeout(timer);
+  }, [activeStep, isPlaying, demoSteps.length]);
 
   return <div className="container lesson-layout">
     <aside className="lesson-sidebar">
@@ -89,8 +99,8 @@ function LessonExperience({ language, schoolSlug, lessonSlug, lesson }: LessonEx
               <div className="demo-checkout-row"><span>Total</span><b>$49.00</b></div><div className={"demo-pay-button "+(activeStep>=1?"pay-active":"")}>Pay now {activeStep>=1&&<CheckCircle2 size={13}/>}</div>
               {activeStep===2&&<div className="demo-success"><CheckCircle2 size={15}/> Payment successful</div>}
             </div></div>
-            <div className="demo-explainer"><span className="demo-step-counter">STEP 0{activeStep+1} / 03</span><h3>{currentDemoStep.title}</h3><p>{currentDemoStep.detail}</p><div className="demo-code-line"><span>TS</span><code>{currentDemoStep.code}</code></div><div className="demo-output"><CheckCircle2 size={15}/><span><b>Browser state</b>{currentDemoStep.output}</span></div>
-              <div className="demo-controls"><button type="button" className="demo-reset" onClick={()=>setActiveStep(0)}><RotateCcw size={13}/> Reset</button><button type="button" className="button button-primary demo-next" onClick={()=>setActiveStep(step=>(step+1)%demoSteps.length)}>{activeStep===2?"Replay demo":"Next step"} <ArrowRight size={14}/></button></div>
+            <div className="demo-explainer" key={activeStep}><span className="demo-step-counter">STEP 0{activeStep+1} / 03</span><h3>{currentDemoStep.title}</h3><p>{currentDemoStep.detail}</p><div className="demo-code-line"><span>TS</span><code>{currentDemoStep.code}</code></div><div className="demo-output" aria-live="polite"><CheckCircle2 size={15}/><span><b>Browser state</b>{currentDemoStep.output}</span></div>
+              <div className="demo-controls"><button type="button" className="demo-reset" onClick={()=>{setIsPlaying(false);setActiveStep(0);}}><RotateCcw size={13}/> Reset</button><div className="demo-control-actions"><button type="button" className="demo-play" onClick={()=>{if(activeStep===demoSteps.length-1&&!isPlaying)setActiveStep(0);setIsPlaying(value=>!value);}}>{isPlaying?<PauseCircle size={14}/>:<PlayCircle size={14}/>} {isPlaying?"Pause":"Auto play"}</button><button type="button" className="button button-primary demo-next" onClick={()=>{setIsPlaying(false);setActiveStep(step=>(step+1)%demoSteps.length);}}>{activeStep===2?"Replay demo":"Next step"} <ArrowRight size={14}/></button></div></div>
             </div>
           </div>
         </div>
