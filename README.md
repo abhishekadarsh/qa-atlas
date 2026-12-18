@@ -11,7 +11,7 @@ QA Atlas is a practical, QA-focused learning platform that helps learners progre
 - **Audience:** aspiring testers, manual QA engineers, automation engineers and SDETs.
 - **Learning schools:** Manual Testing, Automation Testing, SDET Engineering, AI for QA Engineering, Modern Quality Engineering, and Career & Interview Prep.
 - **Languages:** English, Hindi and Hinglish.
-- **Learning experience:** practical lessons, code examples, interactive diagrams, exercises and knowledge checks.
+- **Learning experience:** practical lessons, code examples, interactive diagrams, guided playback, optional captions and browser-based narration, exercises and knowledge checks.
 - **MVP approach:** static-first, free-first and mobile-responsive. No account, backend or paid AI API is required for the initial release.
 
 ## Initial learning release
