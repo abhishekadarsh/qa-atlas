@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-test("learner can open homepage and switch language", async ({ page }) => {
+test("learner can open homepage and switch language", async ({ page }, testInfo) => {
   await page.goto("/en");
   await expect(page.getByRole("heading", { name: /Don't just test software/i })).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("qa-atlas-homepage.png"), fullPage: true });
   await page.getByRole("link", { name: "हिंदी" }).first().click();
   await expect(page).toHaveURL(/\/hi$/);
   await expect(page.getByRole("heading", { name: /अपना लर्निंग पाथ चुनें/ })).toBeVisible();
@@ -27,10 +28,11 @@ test("mobile navigation opens and closes accessibly", async ({ page }) => {
   await expect(mobileNavigation).toBeHidden();
 });
 
-test("learner can open first Playwright lesson and see the testing loop", async ({ page }) => {
+test("learner can open first Playwright lesson and see the testing loop", async ({ page }, testInfo) => {
   await page.goto("/en/automation/playwright-intro");
   await expect(page.getByRole("heading", { name: "Meet Playwright" })).toBeVisible();
   await expect(page.getByText("THE TESTING LOOP")).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("qa-atlas-playwright-lesson.png"), fullPage: true });
 });
 
 test("lesson includes a practical code example, assignment and quiz feedback", async ({ page }) => {
