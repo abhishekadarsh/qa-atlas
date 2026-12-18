@@ -54,3 +54,12 @@ test("localized lesson includes translated practical learning content", async ({
   await expect(page.getByRole("button", { name: "जवाब जाँचें" })).toBeVisible();
   await expect(page.getByText("टेस्टिंग का क्रम")).toBeVisible();
 });
+
+
+test("unknown lessons and lessons under the wrong school return not found", async ({ page }) => {
+  await page.goto("/en/automation/not-a-real-lesson");
+  await expect(page.getByRole("heading", { name: "We couldn't find that page." })).toBeVisible();
+
+  await page.goto("/en/manual-qa/playwright-intro");
+  await expect(page.getByRole("heading", { name: "We couldn't find that page." })).toBeVisible();
+});
