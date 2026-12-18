@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, Code2, Lightbulb, ListChecks } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import { lessonRegistry } from "../../content/lessons/playwright-intro";
+import { lessonRegistry, lessonSchoolBySlug } from "../../content/lessons/playwright-intro";
 import { getLanguage, languageNames, supportedLanguages } from "../../lib/i18n";
 import { isLessonComplete, markLessonComplete } from "../../lib/progress";
 import type { Language, LessonContent } from "../../types/content";
@@ -12,7 +12,7 @@ export function LessonPage() {
   const language = getLanguage(rawLanguage);
   const lesson = lessonSlug ? lessonRegistry[lessonSlug]?.[language] : undefined;
 
-  if (!lesson || !schoolSlug || !lessonSlug) return <NotFoundPage />;
+  if (!lesson || !schoolSlug || !lessonSlug || lessonSchoolBySlug[lessonSlug] !== schoolSlug) return <NotFoundPage />;
 
   return (
     <LessonExperience
