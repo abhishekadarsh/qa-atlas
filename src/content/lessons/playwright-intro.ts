@@ -1,7 +1,19 @@
 import type { Language, LessonContent } from "../../types/content";
 
 export const playwrightIntro: Record<Language, LessonContent> = {
-  en: {
+    en: {
+    ui: {
+      learningPaths: "Learning paths", schoolLabel: "AUTOMATION TESTING", lessonLabel: "LESSON", beginner: "BEGINNER",
+      breadcrumbCategory: "Automation", breadcrumbSection: "Getting started", learningOutcomeTitle: "In this lesson",
+      learningOutcome: "Understand what Playwright is, why teams use it, and how to think about your first end-to-end test.",
+      diagramLabel: "THE TESTING LOOP", arrange: "Arrange", arrangeDescription: "Set the starting state",
+      act: "Act", actDescription: "Perform user action", assert: "Assert", assertDescription: "Verify the outcome",
+      codeWalkthrough: "CODE WALKTHROUGH", practice: "PRACTICE", tryItYourself: "TRY IT YOURSELF",
+      expectedOutcome: "Expected outcome", quickCheck: "QUICK KNOWLEDGE CHECK", checkAnswer: "Check answer",
+      correct: "Correct!", incorrect: "Not quite.", finished: "Finished this lesson?", lessonCompleted: "Lesson completed",
+      progressSaved: "Your progress is saved on this device.", markComplete: "Mark as complete", completed: "Completed",
+      readSuffix: "read", progressStarted: "Start your learning path", progressDone: "1 of 1 lesson completed"
+    },
     title: "Meet Playwright",
     subtitle: "A modern browser automation tool for reliable end-to-end testing.",
     estimatedTime: "12 min",
@@ -37,7 +49,19 @@ test("the example page has a visible heading", async ({ page }) => {
     },
     quiz: { question: "Which statement best describes Playwright?", options: ["A programming language", "A browser automation framework", "A database", "A CI server"], answer: 1, explanation: "Playwright is a browser automation framework used for end-to-end testing and browser control." }
   },
-  hi: {
+    hi: {
+    ui: {
+      learningPaths: "लर्निंग पाथ", schoolLabel: "ऑटोमेशन टेस्टिंग", lessonLabel: "लेसन", beginner: "शुरुआती",
+      breadcrumbCategory: "ऑटोमेशन", breadcrumbSection: "शुरुआत करें", learningOutcomeTitle: "इस लेसन में",
+      learningOutcome: "जानें कि Playwright क्या है, टीमें इसका उपयोग क्यों करती हैं और अपना पहला एंड-टू-एंड टेस्ट कैसे सोचें।",
+      diagramLabel: "टेस्टिंग का क्रम", arrange: "तैयारी", arrangeDescription: "शुरुआती स्थिति सेट करें",
+      act: "एक्शन", actDescription: "यूज़र की तरह एक्शन करें", assert: "जाँच", assertDescription: "परिणाम verify करें",
+      codeWalkthrough: "कोड समझें", practice: "अभ्यास", tryItYourself: "खुद करके देखें",
+      expectedOutcome: "अपेक्षित परिणाम", quickCheck: "ज्ञान की जाँच", checkAnswer: "जवाब जाँचें",
+      correct: "सही जवाब!", incorrect: "यह सही नहीं है।", finished: "क्या आपने यह लेसन पूरा किया?", lessonCompleted: "लेसन पूरा हुआ",
+      progressSaved: "आपकी प्रोग्रेस इस डिवाइस पर सेव होती है।", markComplete: "पूरा हुआ मार्क करें", completed: "पूरा हुआ",
+      readSuffix: "पढ़ने का समय", progressStarted: "अपनी लर्निंग शुरू करें", progressDone: "1 में से 1 लेसन पूरा"
+    },
     title: "Playwright से परिचय",
     subtitle: "विश्वसनीय एंड-टू-एंड टेस्टिंग के लिए एक आधुनिक ब्राउज़र ऑटोमेशन टूल।",
     estimatedTime: "12 मिनट",
@@ -73,7 +97,19 @@ test("example page par heading visible hai", async ({ page }) => {
     },
     quiz: { question: "Playwright का सबसे सही परिचय क्या है?", options: ["एक प्रोग्रामिंग भाषा", "एक ब्राउज़र ऑटोमेशन फ्रेमवर्क", "एक डेटाबेस", "एक CI सर्वर"], answer: 1, explanation: "Playwright एक ब्राउज़र ऑटोमेशन फ्रेमवर्क है, जिसका उपयोग एंड-टू-एंड टेस्टिंग और ब्राउज़र कंट्रोल के लिए होता है।" }
   },
-  hing: {
+    hing: {
+    ui: {
+      learningPaths: "Learning paths", schoolLabel: "AUTOMATION TESTING", lessonLabel: "LESSON", beginner: "BEGINNER",
+      breadcrumbCategory: "Automation", breadcrumbSection: "Getting started", learningOutcomeTitle: "Is lesson mein",
+      learningOutcome: "Samjho Playwright kya hai, teams ise kyun use karti hain aur apna first end-to-end test kaise sochna hai.",
+      diagramLabel: "TESTING KA FLOW", arrange: "Arrange", arrangeDescription: "Starting state set karo",
+      act: "Act", actDescription: "User action perform karo", assert: "Assert", assertDescription: "Expected result verify karo",
+      codeWalkthrough: "CODE WALKTHROUGH", practice: "PRACTICE", tryItYourself: "KHUD TRY KARO",
+      expectedOutcome: "Expected outcome", quickCheck: "QUICK KNOWLEDGE CHECK", checkAnswer: "Answer check karo",
+      correct: "Bilkul sahi!", incorrect: "Ye answer sahi nahi hai.", finished: "Lesson complete kar liya?", lessonCompleted: "Lesson complete ho gaya",
+      progressSaved: "Aapki progress isi device par save hoti hai.", markComplete: "Complete mark karo", completed: "Completed",
+      readSuffix: "read", progressStarted: "Learning path shuru karein", progressDone: "1 mein se 1 lesson complete"
+    },
     title: "Playwright se milte hain",
     subtitle: "Reliable end-to-end testing ke liye ek modern browser automation tool.",
     estimatedTime: "12 min",
