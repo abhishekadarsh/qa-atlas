@@ -84,3 +84,17 @@ test("second automation lesson is available in Hindi and Hinglish", async ({ pag
   await page.goto("/hing/automation/typescript-fundamentals");
   await expect(page.getByRole("heading", { name: "Test automation ke liye TypeScript essentials" })).toBeVisible();
 });
+
+
+test("interactive lesson walkthrough updates the browser state step by step", async ({ page }) => {
+  await page.goto("/en/automation/playwright-intro");
+  await expect(page.getByRole("heading", { name: "See how a test runs" })).toBeVisible();
+  await expect(page.getByText("Browser is on the checkout page.")).toBeVisible();
+  await page.getByRole("button", { name: /Act/ }).click();
+  await expect(page.getByText("The Pay now button was clicked.")).toBeVisible();
+  await expect(page.locator(".demo-pay-button")).toHaveClass(/pay-active/);
+  await page.getByRole("button", { name: /Assert/ }).click();
+  await expect(page.getByText("Payment successful")).toBeVisible();
+  await page.getByRole("button", { name: /Reset/ }).click();
+  await expect(page.getByText("Browser is on the checkout page.")).toBeVisible();
+});
