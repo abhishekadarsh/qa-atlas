@@ -98,3 +98,14 @@ test("interactive lesson walkthrough updates the browser state step by step", as
   await page.getByRole("button", { name: /Reset/ }).click();
   await expect(page.getByText("Browser is on the checkout page.")).toBeVisible();
 });
+
+
+test("learner can autoplay and pause the interactive walkthrough", async ({ page }) => {
+  await page.goto("/en/automation/playwright-intro");
+  await page.getByRole("button", { name: /Auto play/ }).click();
+  await expect(page.getByRole("button", { name: /Pause/ })).toBeVisible();
+  await expect(page.getByText("The Pay now button was clicked.")).toBeVisible({ timeout: 5000 });
+  await page.getByRole("button", { name: /Pause/ }).click();
+  await expect(page.getByRole("button", { name: /Auto play/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Reset/ })).toBeVisible();
+});
