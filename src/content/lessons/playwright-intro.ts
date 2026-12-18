@@ -151,3 +151,8 @@ test("example page par heading visible hai", async ({ page }) => {
 export const lessonRegistry: Record<string, Record<Language, LessonContent>> = {
   "playwright-intro": playwrightIntro,
 };
+
+// School ownership prevents a valid lesson slug from appearing under the wrong learning path.
+export const lessonSchoolBySlug: Record<string, string> = {
+  "playwright-intro": "automation",
+};
