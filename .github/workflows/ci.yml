@@ -21,3 +21,11 @@ jobs:
       - run: npm run content:validate
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: Upload website preview screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-atlas-preview-screenshots
+          path: test-results/**/*.png
+          if-no-files-found: error
+          retention-days: 7
