@@ -65,3 +65,22 @@ test("unknown lessons and lessons under the wrong school return not found", asyn
   await page.goto("/en/manual-qa/playwright-intro");
   await expect(page.getByRole("heading", { name: "We couldn't find that page." })).toBeVisible();
 });
+
+
+test("learner can move through the first two automation lessons", async ({ page }) => {
+  await page.goto("/en/automation/playwright-intro");
+  await expect(page.getByRole("link", { name: /TypeScript essentials for test automation/ })).toBeVisible();
+  await page.getByRole("link", { name: /TypeScript essentials for test automation/ }).click();
+  await expect(page).toHaveURL(/\/en\/automation\/typescript-fundamentals$/);
+  await expect(page.getByRole("heading", { name: "TypeScript essentials for test automation" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Typed test data and an async test" })).toBeVisible();
+  await expect(page.locator(".lesson-code")).toContainText("type User");
+  await expect(page.getByRole("heading", { name: "Create a typed test profile" })).toBeVisible();
+});
+
+test("second automation lesson is available in Hindi and Hinglish", async ({ page }) => {
+  await page.goto("/hi/automation/typescript-fundamentals");
+  await expect(page.getByRole("heading", { name: "Test automation के लिए TypeScript की ज़रूरी बातें" })).toBeVisible();
+  await page.goto("/hing/automation/typescript-fundamentals");
+  await expect(page.getByRole("heading", { name: "Test automation ke liye TypeScript essentials" })).toBeVisible();
+});
