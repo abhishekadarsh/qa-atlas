@@ -30,7 +30,7 @@ test("the example page has a visible heading", async ({ page }) => {
       tasks: [
         "Create a test using the test and expect imports from @playwright/test.",
         "Navigate to https://example.com with page.goto().",
-        "Locate the main heading with getByRole("heading", { name: "Example Domain" }).",
+        'Locate the main heading with getByRole("heading", { name: "Example Domain" }).',
         "Assert that the heading is visible with toBeVisible()."
       ],
       expectedOutcome: "The test passes when the Example Domain heading is visible. Try changing the expected heading text and observe the assertion fail."
@@ -66,7 +66,7 @@ test("example page par heading visible hai", async ({ page }) => {
       tasks: [
         "@playwright/test से test और expect imports के साथ एक टेस्ट बनाएँ।",
         "page.goto() से https://example.com खोलें।",
-        "getByRole("heading", { name: "Example Domain" }) से main heading खोजें।",
+        'getByRole("heading", { name: "Example Domain" }) से main heading खोजें।',
         "toBeVisible() से जाँचें कि heading दिखाई दे रही है।"
       ],
       expectedOutcome: "जब Example Domain heading दिखाई देगी, तब टेस्ट pass होगा। Expected heading का text बदलकर देखें और समझें कि assertion कैसे fail होता है।"
@@ -102,7 +102,7 @@ test("example page par heading visible hai", async ({ page }) => {
       tasks: [
         "@playwright/test se test aur expect imports ke saath ek test banao.",
         "page.goto() se https://example.com open karo.",
-        "getByRole("heading", { name: "Example Domain" }) se main heading locate karo.",
+        'getByRole("heading", { name: "Example Domain" }) se main heading locate karo.',
         "toBeVisible() se assert karo ki heading visible hai."
       ],
       expectedOutcome: "Jab Example Domain heading visible hogi, test pass hoga. Expected heading ka text change karke dekho aur observe karo ki assertion kaise fail hoti hai."
