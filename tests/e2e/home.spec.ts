@@ -108,6 +108,6 @@ test("learner can autoplay and pause the interactive walkthrough", async ({ page
   await expect(page.getByRole("button", { name: /Pause/ })).toBeVisible();
   await expect(page.getByText("The Pay now button was clicked.")).toBeVisible({ timeout: 5000 });
   await page.getByRole("button", { name: /Pause/ }).click();
-  await expect(page.getByRole("button", { name: /Auto play/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Guided mode/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /Reset/ })).toBeVisible();
 });
