@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, Code2, Lightbulb, ListChecks, PauseCircle, PlayCircle, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Captions, CheckCircle2, Clock3, Code2, Lightbulb, ListChecks, PauseCircle, PlayCircle, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { lessonRegistry, lessonSchoolBySlug } from "../../content/lessons/playwright-intro";
 import { getLanguage, languageNames, supportedLanguages } from "../../lib/i18n";
@@ -38,6 +38,10 @@ function LessonExperience({ language, schoolSlug, lessonSlug, lesson }: LessonEx
   const [showResult, setShowResult] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [captionsEnabled, setCaptionsEnabled] = useState(true);
+  const [narrationEnabled, setNarrationEnabled] = useState(false);
+  const [playbackSpeed, setPlaybackSpeed] = useState(1);
+  const [isNarrating, setIsNarrating] = useState(false);
   const demoSteps = [
     { title: "Arrange", detail: "Open the application and prepare the starting state.", code: 'await page.goto("/checkout");', output: "Browser is on the checkout page." },
     { title: "Act", detail: "Perform the same action a real user would take.", code: 'await page.getByRole("button", { name: "Pay now" }).click();', output: "The Pay now button was clicked." },
@@ -45,14 +49,32 @@ function LessonExperience({ language, schoolSlug, lessonSlug, lesson }: LessonEx
   ];
   const currentDemoStep = demoSteps[activeStep];
 
+  const narrateStep = () => {
+    if (!("speechSynthesis" in window)) return;
+    if (isNarrating) {
+      window.speechSynthesis.cancel();
+      setIsNarrating(false);
+      return;
+    }
+    const utterance = new SpeechSynthesisUtterance(`${currentDemoStep.title}. ${currentDemoStep.detail} ${currentDemoStep.output}`);
+    utterance.rate = playbackSpeed;
+    utterance.onend = () => setIsNarrating(false);
+    utterance.onerror = () => setIsNarrating(false);
+    setIsNarrating(true);
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
+  };
+
   useEffect(() => {
     if (!isPlaying) return;
     const timer = window.setTimeout(() => {
       if (activeStep === demoSteps.length - 1) setIsPlaying(false);
       else setActiveStep(step => step + 1);
-    }, 1250);
+    }, 1600 / playbackSpeed);
     return () => window.clearTimeout(timer);
-  }, [activeStep, isPlaying, demoSteps.length]);
+  }, [activeStep, isPlaying, demoSteps.length, playbackSpeed]);
+
+  useEffect(() => () => window.speechSynthesis?.cancel(), []);
 
   return <div className="container lesson-layout">
     <aside className="lesson-sidebar">
@@ -89,7 +111,7 @@ function LessonExperience({ language, schoolSlug, lessonSlug, lesson }: LessonEx
       </div>
       <div className="learning-outcome"><Lightbulb size={19} /><p><b>{lesson.ui.learningOutcomeTitle}</b><br />{lesson.ui.learningOutcome}</p></div>
       <section className="interactive-demo" aria-labelledby="demo-title">
-        <div className="demo-header"><div><span className="section-kicker">INTERACTIVE CONCEPT</span><h2 id="demo-title">See how a test runs</h2><p>Move through the steps. Watch the code and browser state update together.</p></div><span className="demo-live-pill"><i /> LIVE DEMO</span></div>
+        <div className="demo-header"><div><span className="section-kicker">INTERACTIVE CONCEPT</span><h2 id="demo-title">See how a test runs</h2><p>Move through the steps. Watch the code and browser state update together.</p></div><div className="demo-player-tools"><button type="button" className={`demo-tool ${captionsEnabled ? "is-active" : ""}`} aria-pressed={captionsEnabled} onClick={() => setCaptionsEnabled(value => !value)}><Captions size={13}/> Captions</button><button type="button" className={`demo-tool ${narrationEnabled ? "is-active" : ""}`} aria-pressed={narrationEnabled} onClick={() => setNarrationEnabled(value => !value)}><Volume2 size={13}/> Narration {narrationEnabled ? "on" : "off"}</button><label className="demo-speed-control">Speed <select aria-label="Narration and animation speed" value={playbackSpeed} onChange={event => setPlaybackSpeed(Number(event.target.value))}><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label><span className="demo-live-pill"><i /> LIVE DEMO</span></div></div>
         <div className="demo-stage">
           <div className="demo-step-track">{demoSteps.map((step,index)=><button type="button" key={step.title} className={"demo-step "+(index===activeStep?"active ":"")+(index<activeStep?"visited":"")} onClick={()=>setActiveStep(index)} aria-current={index===activeStep?"step":undefined}><span>{index<activeStep?<CheckCircle2 size={14}/>:String(index+1).padStart(2,"0")}</span><b>{step.title}</b></button>)}</div>
           <div className="demo-visual-grid">
@@ -100,7 +122,7 @@ function LessonExperience({ language, schoolSlug, lessonSlug, lesson }: LessonEx
               {activeStep===2&&<div className="demo-success"><CheckCircle2 size={15}/> Payment successful</div>}
             </div></div>
             <div className="demo-explainer" key={activeStep}><span className="demo-step-counter">STEP 0{activeStep+1} / 03</span><h3>{currentDemoStep.title}</h3><p>{currentDemoStep.detail}</p><div className="demo-code-line"><span>TS</span><code>{currentDemoStep.code}</code></div><div className="demo-output" aria-live="polite"><CheckCircle2 size={15}/><span><b>Browser state</b>{currentDemoStep.output}</span></div>
-              <div className="demo-controls"><button type="button" className="demo-reset" onClick={()=>{setIsPlaying(false);setActiveStep(0);}}><RotateCcw size={13}/> Reset</button><div className="demo-control-actions"><button type="button" className="demo-play" onClick={()=>{if(activeStep===demoSteps.length-1&&!isPlaying)setActiveStep(0);setIsPlaying(value=>!value);}}>{isPlaying?<PauseCircle size={14}/>:<PlayCircle size={14}/>} {isPlaying?"Pause":"Auto play"}</button><button type="button" className="button button-primary demo-next" onClick={()=>{setIsPlaying(false);setActiveStep(step=>(step+1)%demoSteps.length);}}>{activeStep===2?"Replay demo":"Next step"} <ArrowRight size={14}/></button></div></div>
+              <div className="demo-caption" aria-live="polite" hidden={!captionsEnabled}><span>CAPTION</span>{currentDemoStep.detail}</div><div className="demo-controls"><button type="button" className="demo-reset" onClick={()=>{setIsPlaying(false);setActiveStep(0);}}><RotateCcw size={13}/> Reset</button><div className="demo-control-actions"><button type="button" className="demo-play" onClick={()=>{if(activeStep===demoSteps.length-1&&!isPlaying)setActiveStep(0);setIsPlaying(value=>!value);}}>{isPlaying?<PauseCircle size={14}/>:<PlayCircle size={14}/>} {isPlaying?"Pause":"Guided mode"}</button><button type="button" className="demo-play" disabled={!narrationEnabled || !("speechSynthesis" in window)} onClick={narrateStep}>{isNarrating?<VolumeX size={14}/>:<Volume2 size={14}/>} {isNarrating?"Stop voice":"Narrate step"}</button><button type="button" className="button button-primary demo-next" onClick={()=>{setIsPlaying(false);setActiveStep(step=>(step+1)%demoSteps.length);}}>{activeStep===2?"Replay demo":"Next step"} <ArrowRight size={14}/></button></div></div>
             </div>
           </div>
         </div>
