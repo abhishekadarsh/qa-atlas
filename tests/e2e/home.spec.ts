@@ -94,7 +94,7 @@ test("interactive lesson walkthrough updates the browser state step by step", as
   await expect(page.getByText("The Pay now button was clicked.")).toBeVisible();
   await expect(page.locator(".demo-pay-button")).toHaveClass(/pay-active/);
   await page.getByRole("button", { name: /Assert/ }).click();
-  await expect(page.getByText("Payment successful")).toBeVisible();
+  await expect(page.getByText("Payment successful", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: /Reset/ }).click();
   await expect(page.getByText("Browser is on the checkout page.")).toBeVisible();
 });
