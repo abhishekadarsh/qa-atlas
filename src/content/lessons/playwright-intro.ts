@@ -147,12 +147,153 @@ test("example page par heading visible hai", async ({ page }) => {
   }
 };
 
+
+export const typescriptFundamentals: Record<Language, LessonContent> = {
+  en: {
+    ui: { ...playwrightIntro.en.ui, breadcrumbSection: "TypeScript foundations" },
+    title: "TypeScript essentials for test automation",
+    subtitle: "Learn the small set of TypeScript concepts you will use in everyday Playwright tests.",
+    estimatedTime: "18 min",
+    sections: [
+      { heading: "Why TypeScript with Playwright?", body: "TypeScript adds static type checking to JavaScript. It helps your editor catch mistakes while you write tests, makes function inputs and return values clearer, and makes larger automation projects easier to maintain. You can still use JavaScript with Playwright; TypeScript is a useful choice when a team wants stronger feedback from its tooling." },
+      { heading: "Variables, types and inference", body: "Use const for values that should not be reassigned and let when reassignment is needed. TypeScript can infer common types from assigned values, but explicit types make function contracts and shared test data easier to understand. Common types include string, number, boolean and arrays such as string[]." },
+      { heading: "Functions and async tests", body: "A function can accept typed parameters and declare the kind of value it returns. Browser interactions are asynchronous, so Playwright tests commonly use async functions and await. Awaiting an action or assertion makes the test wait for that operation to settle before moving on." }
+    ],
+    codeExample: {
+      title: "Typed test data and an async test",
+      language: "typescript",
+      code: `import { test, expect } from "@playwright/test";
+
+type User = {
+  email: string;
+  isActive: boolean;
+};
+
+const user: User = {
+  email: "qa@example.com",
+  isActive: true,
+};
+
+test("shows the sign-in page", async ({ page }) => {
+  await page.goto("https://example.com");
+  await expect(page).toHaveTitle("Example Domain");
+  console.log(user.email);
+});`,
+      explanation: "The User type describes the shape of our test data. The user constant must contain a string email and a boolean isActive value. The test callback is async, and await keeps each browser operation in the intended order."
+    },
+    assignment: {
+      title: "Create a typed test profile",
+      scenario: "You are preparing reusable test data for a sign-in test. Define a small TypeScript type and use it from an asynchronous Playwright test.",
+      tasks: [
+        "Create a type named TestProfile with username: string and enabled: boolean.",
+        "Create a const named profile that satisfies TestProfile.",
+        "Write an async Playwright test callback and navigate to https://example.com with page.goto().",
+        "Add an assertion that the page title is Example Domain, using await and toHaveTitle()."
+      ],
+      expectedOutcome: "TypeScript should accept the profile when both properties have the declared types. The browser test should pass when the Example Domain title is visible in the page title."
+    },
+    quiz: { question: "Why do Playwright tests commonly use await?", options: ["To convert TypeScript into JavaScript", "To wait for an asynchronous operation before continuing", "To create a browser context", "To skip an assertion"], answer: 1, explanation: "Browser actions and many assertions are asynchronous. Await ensures the test waits for the operation before executing the next statement." }
+  },
+  hi: {
+    ui: { ...playwrightIntro.hi.ui, breadcrumbSection: "TypeScript की बुनियाद" },
+    title: "Test automation के लिए TypeScript की ज़रूरी बातें",
+    subtitle: "Playwright tests में रोज़ इस्तेमाल होने वाले TypeScript concepts सीखें।",
+    estimatedTime: "18 मिनट",
+    sections: [
+      { heading: "Playwright के साथ TypeScript क्यों?", body: "TypeScript, JavaScript में static type checking जोड़ता है। Test लिखते समय editor कई गलतियाँ पहले ही दिखा सकता है, function के inputs और outputs स्पष्ट रहते हैं और बड़े automation projects को maintain करना आसान होता है। Playwright के साथ JavaScript भी इस्तेमाल कर सकते हैं; लेकिन team को बेहतर tooling feedback चाहिए तो TypeScript उपयोगी है।" },
+      { heading: "Variables, types और inference", body: "ऐसी value के लिए const इस्तेमाल करें जिसे दोबारा assign नहीं करना है और reassignment की ज़रूरत हो तो let इस्तेमाल करें। TypeScript कई बार value से type खुद समझ लेता है। फिर भी functions और shared test data में explicit types code को समझना आसान बनाते हैं। आम types हैं string, number, boolean और string[] जैसी arrays।" },
+      { heading: "Functions और async tests", body: "Function typed parameters ले सकता है और return होने वाली value का type बता सकता है। Browser interactions asynchronous होते हैं, इसलिए Playwright tests में async functions और await आम हैं। await किसी action या assertion के पूरा होने तक test को अगले statement पर जाने से रोकता है।" }
+    ],
+    codeExample: {
+      title: "Typed test data और async test",
+      language: "typescript",
+      code: `import { test, expect } from "@playwright/test";
+
+type User = {
+  email: string;
+  isActive: boolean;
+};
+
+const user: User = {
+  email: "qa@example.com",
+  isActive: true,
+};
+
+test("sign-in page दिखाई देता है", async ({ page }) => {
+  await page.goto("https://example.com");
+  await expect(page).toHaveTitle("Example Domain");
+  console.log(user.email);
+});`,
+      explanation: "User type हमारे test data का structure बताता है। user constant में email string और isActive boolean होना चाहिए। Test callback async है और await browser operations को सही क्रम में पूरा होने देता है।"
+    },
+    assignment: {
+      title: "Typed test profile बनाएँ",
+      scenario: "आप sign-in test के लिए reusable test data तैयार कर रहे हैं। एक छोटा TypeScript type बनाएँ और उसे asynchronous Playwright test में इस्तेमाल करें।",
+      tasks: [
+        "TestProfile नाम का type बनाएँ जिसमें username: string और enabled: boolean हों।",
+        "TestProfile के अनुसार profile नाम का const बनाएँ।",
+        "Async Playwright test callback लिखें और page.goto() से https://example.com खोलें।",
+        "await और toHaveTitle() से जाँचें कि page title Example Domain है।"
+      ],
+      expectedOutcome: "दोनों properties के सही types होने पर TypeScript profile को स्वीकार करेगा। Browser test तब pass होना चाहिए जब page title Example Domain हो।"
+    },
+    quiz: { question: "Playwright tests में await का इस्तेमाल आम तौर पर क्यों होता है?", options: ["TypeScript को JavaScript में बदलने के लिए", "अगले step से पहले asynchronous operation का इंतज़ार करने के लिए", "Browser context बनाने के लिए", "Assertion को skip करने के लिए"], answer: 1, explanation: "Browser actions और कई assertions asynchronous होते हैं। await operation पूरा होने तक test को अगले statement पर जाने से रोकता है।" }
+  },
+  hing: {
+    ui: { ...playwrightIntro.hing.ui, breadcrumbSection: "TypeScript ki basics" },
+    title: "Test automation ke liye TypeScript essentials",
+    subtitle: "Playwright tests mein daily use hone wale TypeScript concepts seekho.",
+    estimatedTime: "18 min",
+    sections: [
+      { heading: "Playwright ke saath TypeScript kyun?", body: "TypeScript, JavaScript mein static type checking add karta hai. Test likhte waqt editor mistakes pehle hi catch kar sakta hai, function inputs aur return values clear rehte hain, aur bade automation projects maintain karna easier hota hai. Playwright ke saath JavaScript bhi use kar sakte ho; TypeScript tab useful hai jab team ko tooling se stronger feedback chahiye." },
+      { heading: "Variables, types aur inference", body: "Jo value reassign nahi karni uske liye const use karo; reassignment chahiye to let use karo. TypeScript assigned value se common types infer kar sakta hai. Functions aur shared test data mein explicit types code ko samajhna easier banate hain. Common types hain string, number, boolean aur string[] jaisi arrays." },
+      { heading: "Functions aur async tests", body: "Function typed parameters accept kar sakta hai aur return value ka type declare kar sakta hai. Browser interactions asynchronous hote hain, isliye Playwright tests mein async functions aur await common hain. Await kisi action ya assertion ke settle hone tak test ko next statement par jaane se rokta hai." }
+    ],
+    codeExample: {
+      title: "Typed test data aur async test",
+      language: "typescript",
+      code: `import { test, expect } from "@playwright/test";
+
+type User = {
+  email: string;
+  isActive: boolean;
+};
+
+const user: User = {
+  email: "qa@example.com",
+  isActive: true,
+};
+
+test("sign-in page visible hai", async ({ page }) => {
+  await page.goto("https://example.com");
+  await expect(page).toHaveTitle("Example Domain");
+  console.log(user.email);
+});`,
+      explanation: "User type hamare test data ka structure define karta hai. user constant mein email string aur isActive boolean hona chahiye. Test callback async hai aur await browser operations ko correct order mein complete hone deta hai."
+    },
+    assignment: {
+      title: "Typed test profile banao",
+      scenario: "Aap sign-in test ke liye reusable test data prepare kar rahe ho. Ek chhota TypeScript type define karo aur use asynchronous Playwright test mein use karo.",
+      tasks: [
+        "TestProfile naam ka type banao jisme username: string aur enabled: boolean ho.",
+        "TestProfile ko follow karta hua profile naam ka const banao.",
+        "Async Playwright test callback likho aur page.goto() se https://example.com open karo.",
+        "await aur toHaveTitle() se assert karo ki page title Example Domain hai."
+      ],
+      expectedOutcome: "Dono properties ke declared types sahi honge to TypeScript profile accept karega. Browser test tab pass hona chahiye jab page title Example Domain ho."
+    },
+    quiz: { question: "Playwright tests mein await ka use usually kyun hota hai?", options: ["TypeScript ko JavaScript mein convert karne ke liye", "Next step se pehle asynchronous operation ka wait karne ke liye", "Browser context create karne ke liye", "Assertion skip karne ke liye"], answer: 1, explanation: "Browser actions aur kaafi assertions asynchronous hote hain. await operation complete hone tak test ko next statement par jaane se rokta hai." }
+  }
+};
+
 // Central registry: new lessons can be added here without adding a dedicated route.
 export const lessonRegistry: Record<string, Record<Language, LessonContent>> = {
   "playwright-intro": playwrightIntro,
+  "typescript-fundamentals": typescriptFundamentals,
 };
 
 // School ownership prevents a valid lesson slug from appearing under the wrong learning path.
 export const lessonSchoolBySlug: Record<string, string> = {
   "playwright-intro": "automation",
+  "typescript-fundamentals": "automation",
 };
