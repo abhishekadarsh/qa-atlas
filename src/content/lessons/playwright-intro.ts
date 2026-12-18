@@ -146,3 +146,8 @@ test("example page par heading visible hai", async ({ page }) => {
     quiz: { question: "Playwright ko sabse achhe tareeke se kaise describe karenge?", options: ["Ek programming language", "Ek browser automation framework", "Ek database", "Ek CI server"], answer: 1, explanation: "Playwright ek browser automation framework hai jo end-to-end testing aur browser control ke liye use hota hai." }
   }
 };
+
+// Central registry: new lessons can be added here without adding a dedicated route.
+export const lessonRegistry: Record<string, Record<Language, LessonContent>> = {
+  "playwright-intro": playwrightIntro,
+};
