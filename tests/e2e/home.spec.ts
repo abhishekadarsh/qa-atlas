@@ -50,7 +50,7 @@ test("localized lesson includes translated practical learning content", async ({
   await expect(page.getByRole("heading", { name: "एक छोटा browser test" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "आपका पहला testing task" })).toBeVisible();
   await expect(page.getByText(/जब Example Domain heading दिखाई देगी/)).toBeVisible();
-  await expect(page.getByRole("link", { name: "लर्निंग पाथ" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "लर्निंग पाथ" })).toBeVisible();
   await expect(page.getByRole("button", { name: "जवाब जाँचें" })).toBeVisible();
   await expect(page.getByText("टेस्टिंग का क्रम")).toBeVisible();
 });
