@@ -151,3 +151,13 @@ body{background:var(--atlas-ink);color:var(--atlas-text)}
 @keyframes demo-pulse{50%{opacity:.35;box-shadow:0 0 0 5px #82dcae18}}
 @media(prefers-reduced-motion:reduce){.demo-explainer,.demo-success{animation:none}.demo-progress-track span,.demo-play{transition:none}.demo-is-playing .demo-live-pill i{animation:none}}
 @media(max-width:640px){.demo-progress-track{margin:-9px -9px 13px}.demo-control-actions{gap:5px}.demo-play{padding:8px 7px}}
+
+/* Reference-style lesson player controls */
+.demo-player-tools{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;margin-top:14px}
+.demo-tool,.demo-speed-control{display:inline-flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid var(--atlas-line);border-radius:6px;background:#0b1728;color:#a9bad0;font-size:9px}
+.demo-tool{cursor:pointer}.demo-tool.is-active{color:#8bd7ff;border-color:#65b9f466;background:#65b9f410}
+.demo-speed-control select{border:0;outline:0;background:transparent;color:#d9e8f8;font:inherit}.demo-speed-control option{background:#14243a}
+.demo-caption{margin-top:13px;padding:10px 12px;border-left:2px solid #65b9f4;background:#65b9f40b;color:#b9cbe0;font-size:10px;line-height:1.6}
+.demo-caption[hidden]{display:none}.demo-caption span{display:block;margin-bottom:3px;color:#65b9f4;font:8px "DM Mono",monospace;letter-spacing:.12em}
+.demo-play:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:640px){.demo-player-tools{justify-content:flex-start}.demo-live-pill{margin-left:auto}}
