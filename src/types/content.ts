@@ -11,6 +11,39 @@ export interface School {
 }
 
 export interface LessonContent {
+  ui: {
+    learningPaths: string;
+    schoolLabel: string;
+    lessonLabel: string;
+    beginner: string;
+    breadcrumbCategory: string;
+    breadcrumbSection: string;
+    learningOutcomeTitle: string;
+    learningOutcome: string;
+    diagramLabel: string;
+    arrange: string;
+    arrangeDescription: string;
+    act: string;
+    actDescription: string;
+    assert: string;
+    assertDescription: string;
+    codeWalkthrough: string;
+    practice: string;
+    tryItYourself: string;
+    expectedOutcome: string;
+    quickCheck: string;
+    checkAnswer: string;
+    correct: string;
+    incorrect: string;
+    finished: string;
+    lessonCompleted: string;
+    progressSaved: string;
+    markComplete: string;
+    completed: string;
+    readSuffix: string;
+    progressStarted: string;
+    progressDone: string;
+  };
   title: string;
   subtitle: string;
   estimatedTime: string;
