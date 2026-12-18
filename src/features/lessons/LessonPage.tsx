@@ -1,27 +1,71 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, Code2, Lightbulb, ListChecks } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import { playwrightIntro } from "../../content/lessons/playwright-intro";
+import { lessonRegistry } from "../../content/lessons/playwright-intro";
 import { getLanguage, languageNames, supportedLanguages } from "../../lib/i18n";
 import { isLessonComplete, markLessonComplete } from "../../lib/progress";
+import type { Language, LessonContent } from "../../types/content";
+import { NotFoundPage } from "../common/NotFoundPage";
 
 export function LessonPage() {
-  const { language: rawLanguage } = useParams();
+  const { language: rawLanguage, schoolSlug, lessonSlug } = useParams();
   const language = getLanguage(rawLanguage);
-  const lesson = playwrightIntro[language];
+  const lesson = lessonSlug ? lessonRegistry[lessonSlug]?.[language] : undefined;
+
+  if (!lesson || !schoolSlug || !lessonSlug) return <NotFoundPage />;
+
+  return (
+    <LessonExperience
+      key={lessonSlug}
+      language={language}
+      schoolSlug={schoolSlug}
+      lessonSlug={lessonSlug}
+      lesson={lesson}
+    />
+  );
+}
+
+interface LessonExperienceProps {
+  language: Language;
+  schoolSlug: string;
+  lessonSlug: string;
+  lesson: LessonContent;
+}
+
+function LessonExperience({ language, schoolSlug, lessonSlug, lesson }: LessonExperienceProps) {
   const [selected, setSelected] = useState<number | null>(null);
-  const [completed, setCompleted] = useState(() => isLessonComplete("playwright-intro"));
+  const [completed, setCompleted] = useState(() => isLessonComplete(lessonSlug));
   const [showResult, setShowResult] = useState(false);
 
   return <div className="container lesson-layout">
-    <aside className="lesson-sidebar"><Link to={`/${language}/learning-paths`} className="back-link"><ArrowLeft size={15} /> {lesson.ui.learningPaths}</Link><span className="sidebar-label">{lesson.ui.schoolLabel}</span><h3>Playwright + TypeScript</h3><div className="sidebar-progress"><span style={{ width: completed ? "100%" : "8%" }} /></div><small>{completed ? lesson.ui.progressDone : lesson.ui.progressStarted}</small><div className="lesson-nav-item active"><span className="lesson-nav-number">01</span><span><b>{lesson.title}</b><small>{lesson.ui.beginner} · {lesson.estimatedTime}</small></span><CheckCircle2 size={16} /></div><div className="lesson-coming">More lessons are being prepared.</div></aside>
+    <aside className="lesson-sidebar">
+      <Link to={`/${language}/learning-paths`} className="back-link"><ArrowLeft size={15} /> {lesson.ui.learningPaths}</Link>
+      <span className="sidebar-label">{lesson.ui.schoolLabel}</span>
+      <h3>Playwright + TypeScript</h3>
+      <div className="sidebar-progress"><span style={{ width: completed ? "100%" : "8%" }} /></div>
+      <small>{completed ? lesson.ui.progressDone : lesson.ui.progressStarted}</small>
+      <div className="lesson-nav-item active">
+        <span className="lesson-nav-number">01</span>
+        <span><b>{lesson.title}</b><small>{lesson.ui.beginner} · {lesson.estimatedTime}</small></span>
+        <CheckCircle2 size={16} />
+      </div>
+      <div className="lesson-coming">More lessons are being prepared.</div>
+    </aside>
     <article className="lesson-content">
-      <div className="lesson-topline"><span className="breadcrumb">{lesson.ui.breadcrumbCategory} <span>/</span> {lesson.ui.breadcrumbSection}</span><div className="lesson-languages">{supportedLanguages.map(item => <Link key={item} to={`/${item}/automation/playwright-intro`} className={item === language ? "active" : ""}>{languageNames[item]}</Link>)}</div></div>
-      <div className="lesson-heading"><span className="section-kicker">{lesson.ui.lessonLabel} 01 · {lesson.ui.beginner}</span><h1>{lesson.title}</h1><p>{lesson.subtitle}</p><span className="lesson-time"><Clock3 size={15} /> {lesson.estimatedTime} {lesson.ui.readSuffix}</span></div>
+      <div className="lesson-topline">
+        <span className="breadcrumb">{lesson.ui.breadcrumbCategory} <span>/</span> {lesson.ui.breadcrumbSection}</span>
+        <div className="lesson-languages">{supportedLanguages.map(item => <Link key={item} to={`/${item}/${schoolSlug}/${lessonSlug}`} className={item === language ? "active" : ""}>{languageNames[item]}</Link>)}</div>
+      </div>
+      <div className="lesson-heading">
+        <span className="section-kicker">{lesson.ui.lessonLabel} 01 · {lesson.ui.beginner}</span>
+        <h1>{lesson.title}</h1><p>{lesson.subtitle}</p>
+        <span className="lesson-time"><Clock3 size={15} /> {lesson.estimatedTime} {lesson.ui.readSuffix}</span>
+      </div>
       <div className="learning-outcome"><Lightbulb size={19} /><p><b>{lesson.ui.learningOutcomeTitle}</b><br />{lesson.ui.learningOutcome}</p></div>
       <div className="lesson-sections">{lesson.sections.map((section, index) => <section key={section.heading}><h2><span>{String(index + 1).padStart(2, "0")}</span>{section.heading}</h2><p>{section.body}</p></section>)}</div>
       <div className="concept-diagram" aria-label="The basic flow of an end-to-end test">
-        <span className="diagram-label">{lesson.ui.diagramLabel}</span><div className="diagram-flow"><div><b>01</b><strong>{lesson.ui.arrange}</strong><small>{lesson.ui.arrangeDescription}</small></div><ArrowRight /><div><b>02</b><strong>{lesson.ui.act}</strong><small>{lesson.ui.actDescription}</small></div><ArrowRight /><div><b>03</b><strong>{lesson.ui.assert}</strong><small>{lesson.ui.assertDescription}</small></div></div>
+        <span className="diagram-label">{lesson.ui.diagramLabel}</span>
+        <div className="diagram-flow"><div><b>01</b><strong>{lesson.ui.arrange}</strong><small>{lesson.ui.arrangeDescription}</small></div><ArrowRight /><div><b>02</b><strong>{lesson.ui.act}</strong><small>{lesson.ui.actDescription}</small></div><ArrowRight /><div><b>03</b><strong>{lesson.ui.assert}</strong><small>{lesson.ui.assertDescription}</small></div></div>
       </div>
       <section className="lesson-code-example" aria-labelledby="code-example-title">
         <div className="lesson-block-heading"><span className="section-kicker"><Code2 size={13} /> {lesson.ui.codeWalkthrough}</span><span className="code-language">{lesson.codeExample.language}</span></div>
@@ -42,7 +86,7 @@ export function LessonPage() {
         <button type="button" className="button button-primary quiz-submit" disabled={selected === null} onClick={() => setShowResult(true)}>{lesson.ui.checkAnswer}</button>
         {showResult && <p className={`quiz-feedback ${selected === lesson.quiz.answer ? "feedback-correct" : "feedback-wrong"}`} role="status">{selected === lesson.quiz.answer ? lesson.ui.correct : lesson.ui.incorrect} {lesson.quiz.explanation}</p>}
       </section>
-      <div className="lesson-complete-row"><div><b>{completed ? lesson.ui.lessonCompleted : lesson.ui.finished}</b><p>{lesson.ui.progressSaved}</p></div><button type="button" className={`button ${completed ? "button-secondary" : "button-primary"}`} onClick={() => { markLessonComplete("playwright-intro"); setCompleted(true); }}><CheckCircle2 size={16} /> {completed ? lesson.ui.completed : lesson.ui.markComplete}</button></div>
+      <div className="lesson-complete-row"><div><b>{completed ? lesson.ui.lessonCompleted : lesson.ui.finished}</b><p>{lesson.ui.progressSaved}</p></div><button type="button" className={`button ${completed ? "button-secondary" : "button-primary"}`} onClick={() => { markLessonComplete(lessonSlug); setCompleted(true); }}><CheckCircle2 size={16} /> {completed ? lesson.ui.completed : lesson.ui.markComplete}</button></div>
     </article>
   </div>;
 }
