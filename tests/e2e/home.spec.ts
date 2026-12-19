@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("learner can open homepage and switch language", async ({ page }, testInfo) => {
   await page.goto("/en");
-  await expect(page.getByRole("heading", { name: /Don't just test software/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Welcome to QA Atlas/i })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("qa-atlas-homepage.png"), fullPage: true });
   await page.getByRole("link", { name: "हिंदी" }).first().click();
   await expect(page).toHaveURL(/\/hi$/);
