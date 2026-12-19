@@ -14,7 +14,7 @@ export function SiteLayout() {
 
   return (
     <div className="app-shell">
-      <header className="site-header">
+      <header className="site-header site-header-reference">
         <div className="container header-inner">
           <Link to={`/${language}`} className="brand" aria-label="QA Atlas home" onClick={() => setMobileMenuOpen(false)}>
             <span className="brand-mark"><span>Q</span><i /></span>
