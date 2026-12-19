@@ -6,7 +6,7 @@ test("learner can open homepage and switch language", async ({ page }, testInfo)
   await page.screenshot({ path: testInfo.outputPath("qa-atlas-homepage.png"), fullPage: true });
   await page.getByRole("link", { name: "हिंदी" }).first().click();
   await expect(page).toHaveURL(/\/hi$/);
-  await expect(page.getByRole("heading", { name: /अपना लर्निंग पाथ चुनें/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /QA Atlas में आपका स्वागत है/ })).toBeVisible();
 });
 
 test("language switcher preserves the current lesson route", async ({ page }) => {
