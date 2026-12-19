@@ -1,69 +1,159 @@
-import { ArrowRight, ArrowUpRight, BookOpen, Bot, Braces, CheckCircle2, Code2, Compass, Layers3, Play, Sparkles, Workflow } from "lucide-react";
+import { ArrowRight, Award, BookOpen, CheckCircle2, Flame, GraduationCap, Play, Sparkles, Target } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { schools } from "../../content/schools";
+import { getCompletedLessons } from "../../lib/progress";
 import { copy, getLanguage } from "../../lib/i18n";
+import "./dashboard.css";
 
-const learningModes = [
-  { icon: Workflow, title: "See it work", text: "Animated concepts and visual walkthroughs make complex flows easier to understand." },
-  { icon: Braces, title: "Explore real code", text: "Follow practical examples and understand what each important line does." },
-  { icon: Layers3, title: "Practice the skill", text: "Check your understanding with short challenges, quizzes and assignments." },
-];
+const dashboardCopy = {
+  en: {
+    welcome: "Welcome to QA Atlas", welcomeText: "Build your next quality engineering skill, one lesson at a time.",
+    continue: "Continue learning", browse: "Browse lessons", completed: "Lessons completed",
+    schools: "Learning schools", focus: "Your current path", streak: "Learning streak",
+    available: "lessons available", schoolsText: "learning areas", active: "Start your first lesson",
+    streakText: "A small step today starts your streak.", universe: "YOUR LEARNING UNIVERSE",
+    universeTitle: "Your QA journey starts here", universeText: "Every concept you master is another step toward becoming a stronger quality engineer.",
+    explore: "Explore your learning universe", activity: "Your learning activity", activityText: "Your completed lessons will appear here as you make progress.",
+    next: "Continue where you left off", first: "Start with the foundations", lesson: "Meet Playwright",
+    lessonText: "Understand browser automation and the testing loop.", path: "AUTOMATION TESTING",
+    progress: "Your progress is saved on this device.", catalogue: "Explore learning schools", viewAll: "View all learning paths",
+    planned: "lessons planned", start: "Explore school"
+  },
+  hi: {
+    welcome: "QA Atlas में आपका स्वागत है", welcomeText: "हर लेसन के साथ क्वालिटी इंजीनियरिंग की नई स्किल सीखें।",
+    continue: "सीखना जारी रखें", browse: "लेसन देखें", completed: "पूरे किए गए लेसन",
+    schools: "लर्निंग स्कूल", focus: "आपका मौजूदा पाथ", streak: "लर्निंग स्ट्रीक",
+    available: "लेसन उपलब्ध", schoolsText: "सीखने के क्षेत्र", active: "पहला लेसन शुरू करें",
+    streakText: "आज का छोटा कदम आपकी स्ट्रीक शुरू करेगा।", universe: "आपकी लर्निंग यूनिवर्स",
+    universeTitle: "आपकी QA यात्रा यहाँ से शुरू होती है", universeText: "हर नया कॉन्सेप्ट आपको एक बेहतर क्वालिटी इंजीनियर बनने के करीब ले जाता है।",
+    explore: "लर्निंग यूनिवर्स देखें", activity: "आपकी लर्निंग एक्टिविटी", activityText: "प्रगति के साथ पूरे किए गए लेसन यहाँ दिखेंगे।",
+    next: "जहाँ छोड़ा था वहाँ से शुरू करें", first: "बुनियादी बातों से शुरू करें", lesson: "Playwright से परिचय",
+    lessonText: "ब्राउज़र ऑटोमेशन और टेस्टिंग लूप को समझें।", path: "ऑटोमेशन टेस्टिंग",
+    progress: "आपकी प्रगति इसी डिवाइस पर सेव होती है।", catalogue: "लर्निंग स्कूल एक्सप्लोर करें", viewAll: "सभी लर्निंग पाथ देखें",
+    planned: "लेसन की योजना", start: "स्कूल देखें"
+  },
+  hing: {
+    welcome: "QA Atlas mein aapka swagat hai", welcomeText: "Har lesson ke saath quality engineering ki nayi skill build karein.",
+    continue: "Learning continue karein", browse: "Lessons dekhein", completed: "Lessons completed",
+    schools: "Learning schools", focus: "Aapka current path", streak: "Learning streak",
+    available: "lessons available", schoolsText: "learning areas", active: "Apna first lesson shuru karein",
+    streakText: "Aaj ka chhota step aapki streak shuru karega.", universe: "YOUR LEARNING UNIVERSE",
+    universeTitle: "Aapki QA journey yahan se shuru hoti hai", universeText: "Har concept aapko ek stronger quality engineer banne ke kareeb le jaata hai.",
+    explore: "Learning universe explore karein", activity: "Aapki learning activity", activityText: "Progress ke saath completed lessons yahan dikhenge.",
+    next: "Jahan chhoda tha wahan se continue karein", first: "Fundamentals se shuru karein", lesson: "Meet Playwright",
+    lessonText: "Browser automation aur testing loop samjhein.", path: "AUTOMATION TESTING",
+    progress: "Aapki progress isi device par save hoti hai.", catalogue: "Learning schools explore karein", viewAll: "Saare learning paths dekhein",
+    planned: "lessons planned", start: "Explore school"
+  }
+} as const;
 
 export function HomePage() {
   const { language: rawLanguage } = useParams();
   const language = getLanguage(rawLanguage);
   const text = copy[language];
+  const labels = dashboardCopy[language];
+  const completed = getCompletedLessons();
+  const completedCount = completed.filter((slug) => ["playwright-intro", "typescript-fundamentals"].includes(slug)).length;
+  const nextLesson = completed.includes("playwright-intro") ? "typescript-fundamentals" : "playwright-intro";
+  const nextTitle = nextLesson === "typescript-fundamentals" ? "TypeScript essentials for test automation" : labels.lesson;
+  const nextDescription = nextLesson === "typescript-fundamentals"
+    ? "Learn the TypeScript essentials used in maintainable test automation."
+    : labels.lessonText;
+  const lessonUrl = `/${language}/automation/${nextLesson}`;
+  const progress = Math.round((completedCount / 2) * 100);
 
   return (
-    <>
-      <section className="atlas-hero">
-        <div className="atlas-hero-noise" aria-hidden="true" />
-        <div className="container atlas-hero-grid">
-          <div className="atlas-hero-copy">
-            <div className="eyebrow"><span className="eyebrow-dot" /> THE LEARNING PLATFORM FOR QUALITY ENGINEERS</div>
-            <h1>{text.heroTitle}</h1>
-            <p className="atlas-hero-description">{text.heroText}</p>
-            <div className="atlas-hero-actions">
-              <Link to={`/${language}/learning-paths`} className="button button-primary">Explore learning paths <ArrowRight size={17} /></Link>
-              <Link to={`/${language}/automation/playwright-intro`} className="atlas-text-cta"><span className="atlas-play-icon"><Play size={13} fill="currentColor" /></span> Preview a lesson</Link>
-            </div>
-            <div className="atlas-hero-meta"><span><CheckCircle2 size={15} /> Practical, project-led learning</span><span><Sparkles size={15} /> Built for the AI era</span></div>
+    <div className="learner-dashboard">
+      <div className="dashboard-container">
+        <section className="dashboard-welcome">
+          <div>
+            <span className="dashboard-eyebrow">LEARN QA. EVOLVE WITH AI.</span>
+            <h1>{labels.welcome}</h1>
+            <p>{labels.welcomeText}</p>
           </div>
-          <div className="atlas-hero-stage" aria-label="Illustration of a visual software testing lesson">
-            <div className="stage-orbit stage-orbit-one" /><div className="stage-orbit stage-orbit-two" />
-            <div className="stage-topline"><span><span className="stage-live-dot" /> INTERACTIVE LEARNING</span><span>01 / 03</span></div>
-            <div className="stage-window">
-              <div className="stage-window-head"><span className="stage-window-icon"><Workflow size={15} /></span><div><b>How an automated test works</b><small>Follow the journey, one step at a time</small></div><span className="stage-window-menu">•••</span></div>
-              <div className="stage-journey">
-                <div className="journey-node node-one"><span className="journey-icon"><Compass size={17} /></span><b>Arrange</b><small>Open the page</small></div>
-                <div className="journey-connector"><i /></div>
-                <div className="journey-node node-two"><span className="journey-icon"><Play size={16} /></span><b>Act</b><small>Click a button</small></div>
-                <div className="journey-connector"><i /></div>
-                <div className="journey-node node-three"><span className="journey-icon"><CheckCircle2 size={17} /></span><b>Assert</b><small>Verify the result</small></div>
+          <div className="dashboard-welcome-actions">
+            <Link className="dashboard-primary-button" to={lessonUrl}><Play size={16} /> {labels.continue}</Link>
+            <Link className="dashboard-secondary-button" to={`/${language}/learning-paths`}>{labels.browse}</Link>
+          </div>
+        </section>
+
+        <section className="dashboard-stats" aria-label="Learning overview">
+          <article className="dashboard-stat">
+            <span className="dashboard-stat-icon stat-blue"><BookOpen size={19}/></span>
+            <span className="dashboard-stat-label">{labels.completed}</span>
+            <strong>{completedCount}<small> / 2</small></strong>
+            <div className="dashboard-progress"><span style={{width:`${progress}%`}}/></div>
+            <small className="dashboard-stat-foot">{progress}% of available lessons completed</small>
+          </article>
+          <article className="dashboard-stat">
+            <span className="dashboard-stat-icon stat-green"><GraduationCap size={19}/></span>
+            <span className="dashboard-stat-label">{labels.schools}</span>
+            <strong>{schools.length}</strong>
+            <small className="dashboard-stat-foot">{labels.schoolsText}</small>
+          </article>
+          <article className="dashboard-stat">
+            <span className="dashboard-stat-icon stat-violet"><Target size={19}/></span>
+            <span className="dashboard-stat-label">{labels.focus}</span>
+            <strong className="dashboard-stat-word">Playwright</strong>
+            <small className="dashboard-stat-foot">TypeScript · Automation</small>
+          </article>
+          <article className="dashboard-stat">
+            <span className="dashboard-stat-icon stat-orange"><Flame size={19}/></span>
+            <span className="dashboard-stat-label">{labels.streak}</span>
+            <strong className="dashboard-stat-word">{labels.active}</strong>
+            <small className="dashboard-stat-foot">{labels.streakText}</small>
+          </article>
+        </section>
+
+        <section className="dashboard-universe">
+          <div className="dashboard-universe-stars" aria-hidden="true"/>
+          <div className="dashboard-universe-copy">
+            <span>{labels.universe}</span>
+            <h2>{labels.universeTitle}</h2>
+            <p>{labels.universeText}</p>
+          </div>
+          <Link to={`/${language}/learning-paths`} className="dashboard-universe-link">{labels.explore} <ArrowRight size={16}/></Link>
+        </section>
+
+        <section className="dashboard-lower-grid">
+          <article className="dashboard-panel dashboard-activity">
+            <div className="dashboard-panel-heading"><h2>{labels.activity}</h2><span>LOCAL PROGRESS</span></div>
+            <div className="dashboard-activity-empty">
+              <span className="dashboard-activity-icon"><Sparkles size={22}/></span>
+              <strong>{completedCount ? `${completedCount} lessons completed` : "Your learning journey is ready"}</strong>
+              <p>{labels.activityText}</p>
+              <div className="dashboard-week-bars" aria-hidden="true">{["M","T","W","T","F","S","S"].map((day,index)=><div key={index}><i className={index < completedCount ? "is-active" : ""}/><small>{day}</small></div>)}</div>
+            </div>
+          </article>
+          <article className="dashboard-panel dashboard-continue">
+            <div className="dashboard-panel-heading"><h2>{labels.next}</h2><span>{completedCount}/2 COMPLETE</span></div>
+            <Link className="dashboard-lesson-card" to={lessonUrl}>
+              <div className="dashboard-lesson-main">
+                <span>{labels.path}</span>
+                <h3>{nextTitle}</h3>
+                <p>{nextDescription}</p>
+                <div className="dashboard-progress"><span style={{width:`${progress}%`}}/></div>
+                <small>{completedCount} of 2 lessons completed · {labels.progress}</small>
               </div>
-              <div className="stage-code"><div><span>test</span>("checkout flow", <em>async</em> ({'{'} page {'}'}) =&gt; {'{'}</div><div className="stage-code-active">  <strong>await</strong> page.goto("/checkout");</div><div>  <strong>await</strong> page.getByRole("button").click();</div><div>{'}'});</div></div>
-              <div className="stage-footer"><span><span className="stage-live-dot" /> Concept preview</span><span>Visual + code + practice</span></div>
-            </div>
-            <div className="stage-float stage-float-top"><Sparkles size={14} /> Learn visually</div>
-            <div className="stage-float stage-float-bottom"><Code2 size={14} /> Real-world examples</div>
+              <span className="dashboard-lesson-play"><Play size={17}/></span>
+            </Link>
+          </article>
+        </section>
+
+        <section className="dashboard-catalogue">
+          <div className="dashboard-catalogue-heading">
+            <div><span className="dashboard-eyebrow">BUILD YOUR SKILLS</span><h2>{labels.catalogue}</h2></div>
+            <Link to={`/${language}/learning-paths`}>{labels.viewAll} <ArrowRight size={15}/></Link>
           </div>
-        </div>
-        <div className="atlas-hero-bottom"><div className="container"><span>FROM FOUNDATIONS TO ADVANCED ENGINEERING</span><div><b>MANUAL QA</b><i /><b>AUTOMATION</b><i /><b>SDET</b><i /><b>AI FOR QA</b></div></div></div>
-      </section>
-
-      <section className="atlas-section container">
-        <div className="atlas-section-heading"><div><span className="section-kicker">LEARN WITH CLARITY</span><h2>Understand the why.<br /><span>Practice the how.</span></h2></div><p>{text.schoolsText} Learn through visual explanations, hands-on examples and practical challenges that build real engineering skills.</p></div>
-        <div className="learning-mode-grid">{learningModes.map(({icon: Icon,title, text},index)=><article className="learning-mode-card" key={title}><span className="mode-index">0{index+1}</span><span className="mode-icon"><Icon size={21}/></span><h3>{title}</h3><p>{text}</p></article>)}</div>
-      </section>
-
-      <section className="atlas-path-section">
-        <div className="container">
-          <div className="atlas-section-heading"><div><span className="section-kicker">YOUR SKILL JOURNEY</span><h2>{text.schoolsTitle}</h2></div><Link to={`/${language}/learning-paths`} className="atlas-inline-link">View all paths <ArrowUpRight size={16}/></Link></div>
-          <div className="atlas-path-grid">{schools.map((school,index)=><Link to={`/${language}/learning-paths`} className={`atlas-path-card path-card-${index+1}`} key={school.slug}><div className="path-card-top"><span className="path-card-symbol">{school.icon}</span><span className={school.status==="available"?"path-status path-status-live":"path-status"}>{school.status==="available"?"START LEARNING":"COMING SOON"}</span></div><h3>{school.title[language]}</h3><p>{school.description[language]}</p><div className="path-card-bottom"><span>{school.lessons} lessons planned</span><ArrowUpRight size={17}/></div></Link>)}</div>
-        </div>
-      </section>
-
-      <section className="atlas-feature-band"><div className="container atlas-feature-inner"><div><span className="section-kicker">START BUILDING TODAY</span><h2>Your next QA skill starts<br/><span>with one lesson.</span></h2><p>Begin with Playwright, understand the fundamentals and build toward a production-ready automation framework.</p><Link to={`/${language}/automation/playwright-intro`} className="button button-primary">Start the Playwright path <ArrowRight size={17}/></Link></div><div className="feature-stack"><div><BookOpen size={18}/><span><b>Structured lessons</b><small>One clear concept at a time</small></span><CheckCircle2 size={16}/></div><div><Code2 size={18}/><span><b>Practical code</b><small>Examples you can apply at work</small></span><CheckCircle2 size={16}/></div><div><Bot size={18}/><span><b>AI-ready mindset</b><small>Quality engineering for what's next</small></span><Sparkles size={16}/></div></div></div></section>
-    </>
+          <div className="dashboard-school-grid">
+            {schools.map((school,index)=><Link to={`/${language}/learning-paths`} className="dashboard-school-card" key={school.slug}>
+              <span className={`dashboard-school-icon school-tone-${index%4}`}>{school.icon}</span>
+              <span className="dashboard-school-copy"><strong>{school.title[language]}</strong><small>{school.lessons} {labels.planned}</small></span>
+              <ArrowRight size={16}/>
+            </Link>)}
+          </div>
+        </section>
+      </div>
+    </div>
   );
 }
