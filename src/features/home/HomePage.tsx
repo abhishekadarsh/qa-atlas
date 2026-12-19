@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, Flame, GraduationCap, Play, Sparkles, Target } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { schools } from "../../content/schools";
+import { lessonRegistry } from "../../content/lessons/playwright-intro";
 import { getCompletedLessons } from "../../lib/progress";
 import { getLanguage } from "../../lib/i18n";
 import "./dashboard.css";
@@ -52,10 +53,12 @@ export function HomePage() {
   const language = getLanguage(rawLanguage);
   const labels = dashboardCopy[language];
   const completed = getCompletedLessons();
-  // Only count lessons that are currently registered and reachable in the app.
-  const completedCount = completed.includes("playwright-intro") ? 1 : 0;
+  // Count only lessons registered in the app; planned school content is not included.
+  const availableLessons = Object.keys(lessonRegistry);
+  const totalLessons = availableLessons.length;
+  const completedCount = completed.filter((slug) => availableLessons.includes(slug)).length;
   const lessonUrl = `/${language}/automation/playwright-intro`;
-  const progress = completedCount * 100;
+  const progress = totalLessons ? Math.round((completedCount / totalLessons) * 100) : 0;
 
   return (
     <div className="learner-dashboard">
@@ -76,7 +79,7 @@ export function HomePage() {
           <article className="dashboard-stat">
             <span className="dashboard-stat-icon stat-blue"><BookOpen size={19}/></span>
             <span className="dashboard-stat-label">{labels.completed}</span>
-            <strong>{completedCount}<small> / 1</small></strong>
+            <strong>{completedCount}<small> / {totalLessons}</small></strong>
             <div className="dashboard-progress"><span style={{width:`${progress}%`}}/></div>
             <small className="dashboard-stat-foot">{progress}% of available lessons completed</small>
           </article>
@@ -117,18 +120,18 @@ export function HomePage() {
               <span className="dashboard-activity-icon"><Sparkles size={22}/></span>
               <strong>{completedCount ? `${completedCount} lessons completed` : "Your learning journey is ready"}</strong>
               <p>{labels.activityText}</p>
-              <div className="dashboard-week-bars" aria-hidden="true">{["M","T","W","T","F","S","S"].map((day,index)=><div key={index}><i className={index < completedCount ? "is-active" : ""}/><small>{day}</small></div>)}</div>
+              
             </div>
           </article>
           <article className="dashboard-panel dashboard-continue">
-            <div className="dashboard-panel-heading"><h2>{labels.next}</h2><span>{completedCount}/1 COMPLETE</span></div>
+            <div className="dashboard-panel-heading"><h2>{labels.next}</h2><span>{completedCount}/{totalLessons} COMPLETE</span></div>
             <Link className="dashboard-lesson-card" to={lessonUrl}>
               <div className="dashboard-lesson-main">
                 <span>{labels.path}</span>
                 <h3>{labels.lesson}</h3>
                 <p>{labels.lessonText}</p>
                 <div className="dashboard-progress"><span style={{width:`${progress}%`}}/></div>
-                <small>{completedCount} of 1 available lesson completed · {labels.progress}</small>
+                <small>{completedCount} of {totalLessons} available lessons completed · {labels.progress}</small>
               </div>
               <span className="dashboard-lesson-play"><Play size={17}/></span>
             </Link>
