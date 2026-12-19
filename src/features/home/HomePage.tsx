@@ -1,8 +1,8 @@
-import { ArrowRight, Award, BookOpen, CheckCircle2, Flame, GraduationCap, Play, Sparkles, Target } from "lucide-react";
+import { ArrowRight, BookOpen, Flame, GraduationCap, Play, Sparkles, Target } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { schools } from "../../content/schools";
 import { getCompletedLessons } from "../../lib/progress";
-import { copy, getLanguage } from "../../lib/i18n";
+import { getLanguage } from "../../lib/i18n";
 import "./dashboard.css";
 
 const dashboardCopy = {
@@ -50,7 +50,6 @@ const dashboardCopy = {
 export function HomePage() {
   const { language: rawLanguage } = useParams();
   const language = getLanguage(rawLanguage);
-  const text = copy[language];
   const labels = dashboardCopy[language];
   const completed = getCompletedLessons();
   const completedCount = completed.filter((slug) => ["playwright-intro", "typescript-fundamentals"].includes(slug)).length;
