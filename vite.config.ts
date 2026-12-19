@@ -1,0 +1,13 @@
+import { defineConfig } from "vitest/config";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  base: "/qa-atlas/",
+  plugins: [react()],
+  test: {
+    environment: "jsdom",
+    exclude: ["tests/e2e/**", "node_modules/**"],
+    setupFiles: "./src/test/setup.ts",
+    css: true
+  }
+});

@@ -1,0 +1,14 @@
+import type { Language } from "../types/content";
+
+export const supportedLanguages: Language[] = ["en", "hi", "hing"];
+export const languageNames: Record<Language, string> = { en: "EN", hi: "हिंदी", hing: "HING" };
+
+export function getLanguage(value?: string): Language {
+  return supportedLanguages.includes(value as Language) ? value as Language : "en";
+}
+
+export const copy = {
+  en: { navPaths: "Learning paths", navAbout: "About", start: "Start learning", explore: "Explore learning paths", eyebrow: "THE FUTURE OF QA IS INTELLIGENT", heroTitle: "Don't just test software. Engineer quality.", heroText: "Master testing, automation and AI with practical lessons designed for every stage of your QA career.", schoolsTitle: "Choose your learning path", schoolsText: "Build skills step by step, from testing fundamentals to AI-powered quality engineering.", featured: "START HERE", featuredTitle: "Playwright + TypeScript", featuredText: "Go from your first browser test to a production-ready automation framework.", openLesson: "Open first lesson", available: "Available now", soon: "Coming soon", footer: "Practical QA learning for the next generation of quality engineers." },
+  hi: { navPaths: "लर्निंग पाथ", navAbout: "परिचय", start: "सीखना शुरू करें", explore: "लर्निंग पाथ देखें", eyebrow: "QA का भविष्य बुद्धिमान है", heroTitle: "सिर्फ़ सॉफ़्टवेयर टेस्ट न करें। क्वालिटी इंजीनियर करें।", heroText: "अपने QA करियर के हर पड़ाव के लिए प्रैक्टिकल टेस्टिंग, ऑटोमेशन और AI सीखें।", schoolsTitle: "अपना लर्निंग पाथ चुनें", schoolsText: "टेस्टिंग की बुनियाद से AI-पावर्ड क्वालिटी इंजीनियरिंग तक कदम-दर-कदम सीखें।", featured: "यहाँ से शुरू करें", featuredTitle: "Playwright + TypeScript", featuredText: "पहले ब्राउज़र टेस्ट से प्रोडक्शन-रेडी ऑटोमेशन फ्रेमवर्क तक पहुँचें।", openLesson: "पहला लेसन खोलें", available: "अभी उपलब्ध", soon: "जल्द आ रहा है", footer: "अगली पीढ़ी के क्वालिटी इंजीनियर्स के लिए प्रैक्टिकल QA लर्निंग।" },
+  hing: { navPaths: "Learning paths", navAbout: "About", start: "Learning shuru karein", explore: "Learning paths dekhein", eyebrow: "THE FUTURE OF QA IS INTELLIGENT", heroTitle: "Sirf software test mat karo. Quality engineer karo.", heroText: "Apne QA career ke har stage ke liye practical testing, automation aur AI seekhein.", schoolsTitle: "Apna learning path choose karein", schoolsText: "Testing fundamentals se AI-powered quality engineering tak step by step skills build karein.", featured: "YAHAN SE SHURU KAREIN", featuredTitle: "Playwright + TypeScript", featuredText: "Apne first browser test se production-ready automation framework tak pahunchein.", openLesson: "First lesson kholein", available: "Abhi available", soon: "Jald aa raha hai", footer: "Next generation quality engineers ke liye practical QA learning." }
+} as const;
