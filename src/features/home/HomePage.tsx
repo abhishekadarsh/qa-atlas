@@ -52,14 +52,10 @@ export function HomePage() {
   const language = getLanguage(rawLanguage);
   const labels = dashboardCopy[language];
   const completed = getCompletedLessons();
-  const completedCount = completed.filter((slug) => ["playwright-intro", "typescript-fundamentals"].includes(slug)).length;
-  const nextLesson = completed.includes("playwright-intro") ? "typescript-fundamentals" : "playwright-intro";
-  const nextTitle = nextLesson === "typescript-fundamentals" ? "TypeScript essentials for test automation" : labels.lesson;
-  const nextDescription = nextLesson === "typescript-fundamentals"
-    ? "Learn the TypeScript essentials used in maintainable test automation."
-    : labels.lessonText;
-  const lessonUrl = `/${language}/automation/${nextLesson}`;
-  const progress = Math.round((completedCount / 2) * 100);
+  // Only count lessons that are currently registered and reachable in the app.
+  const completedCount = completed.includes("playwright-intro") ? 1 : 0;
+  const lessonUrl = `/${language}/automation/playwright-intro`;
+  const progress = completedCount * 100;
 
   return (
     <div className="learner-dashboard">
@@ -80,7 +76,7 @@ export function HomePage() {
           <article className="dashboard-stat">
             <span className="dashboard-stat-icon stat-blue"><BookOpen size={19}/></span>
             <span className="dashboard-stat-label">{labels.completed}</span>
-            <strong>{completedCount}<small> / 2</small></strong>
+            <strong>{completedCount}<small> / 1</small></strong>
             <div className="dashboard-progress"><span style={{width:`${progress}%`}}/></div>
             <small className="dashboard-stat-foot">{progress}% of available lessons completed</small>
           </article>
@@ -125,14 +121,14 @@ export function HomePage() {
             </div>
           </article>
           <article className="dashboard-panel dashboard-continue">
-            <div className="dashboard-panel-heading"><h2>{labels.next}</h2><span>{completedCount}/2 COMPLETE</span></div>
+            <div className="dashboard-panel-heading"><h2>{labels.next}</h2><span>{completedCount}/1 COMPLETE</span></div>
             <Link className="dashboard-lesson-card" to={lessonUrl}>
               <div className="dashboard-lesson-main">
                 <span>{labels.path}</span>
-                <h3>{nextTitle}</h3>
-                <p>{nextDescription}</p>
+                <h3>{labels.lesson}</h3>
+                <p>{labels.lessonText}</p>
                 <div className="dashboard-progress"><span style={{width:`${progress}%`}}/></div>
-                <small>{completedCount} of 2 lessons completed · {labels.progress}</small>
+                <small>{completedCount} of 1 available lesson completed · {labels.progress}</small>
               </div>
               <span className="dashboard-lesson-play"><Play size={17}/></span>
             </Link>
