@@ -161,3 +161,17 @@ body{background:var(--atlas-ink);color:var(--atlas-text)}
 .demo-caption[hidden]{display:none}.demo-caption span{display:block;margin-bottom:3px;color:#65b9f4;font:8px "DM Mono",monospace;letter-spacing:.12em}
 .demo-play:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:640px){.demo-player-tools{justify-content:flex-start}.demo-live-pill{margin-left:auto}}
+
+/* Shared light navigation shell, matching the learner dashboard reference */
+.site-header.site-header-reference{background:rgba(255,255,255,.97);border-bottom:1px solid #e3e9f0;color:#182536;box-shadow:0 2px 10px rgba(25,45,70,.035)}
+.site-header-reference .brand{color:#182536}
+.site-header-reference .brand b{color:#2563d9}
+.site-header-reference .brand-mark{border-color:#3478e5;box-shadow:none}
+.site-header-reference .desktop-nav{color:#526174}
+.site-header-reference .desktop-nav a:hover,.site-header-reference .desktop-nav a.active{color:#2563d9}
+.site-header-reference .language-switcher{background:#f2f5f9;border-color:#e1e7ef}
+.site-header-reference .language-switcher a{color:#68778a}
+.site-header-reference .language-switcher a.active{background:#e0eaff;color:#225bc0}
+.site-header-reference .mobile-menu{background:#f2f5f9;border-color:#e1e7ef;color:#253245}
+.site-header-reference .mobile-nav{background:#fff;border-color:#e3e9f0}
+.site-header-reference .mobile-nav a{color:#344256}
